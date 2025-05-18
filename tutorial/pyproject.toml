@@ -1,0 +1,14 @@
+[project]
+name = "Function Signature Model tutorial"
+version = "0.1.0"
+description = "A collection of Jupyter notebooks to illustrate the Signature Function Model approach to tool calling"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=0.50.0",
+    "dotenv>=0.9.9",
+    "instructor==1.7.9",
+    "jupyterlab>=4.4.1",
+    "python-jsonpath>=1.3.0",
+    "rich==13.7.0",
+]
