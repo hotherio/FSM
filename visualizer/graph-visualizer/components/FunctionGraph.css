@@ -1,0 +1,51 @@
+.graph-page-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* Make container take full viewport height */
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: #f0f2f5; /* Light background for the page */
+  }
+  
+  .graph-page-container h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+  }
+  
+  .reactflow-wrapper {
+    flex-grow: 1; /* Allow the graph area to fill available space */
+    border: 1px solid #ccc;
+    background-color: #fff; /* White background for the graph canvas */
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 20px; /* Space between graph and justification */
+    position: relative; /* Needed if using absolute positioned elements inside like MiniMap */
+  }
+  
+  .justification-box {
+    margin-top: 20px;
+    padding: 15px 20px;
+    background-color: #e9ecef;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 0.95em;
+    line-height: 1.6;
+  }
+  
+  .justification-box h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #17a2b8; /* Info color */
+  }
+  
+  .justification-box p {
+      margin-bottom: 0;
+  }
+  
+  /* Ensure React Flow attribution is visible if needed */
+  .react-flow__attribution {
+      background: rgba(255, 255, 255, 0.7);
+      padding: 2px 5px;
+      font-size: 10px;
+  }

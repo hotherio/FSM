@@ -1,0 +1,158 @@
+/* src/app/HomePage.module.css */
+
+/* --- General Page Layout --- */
+.pageContainer { display: flex; height: 100vh; overflow: hidden; background-color: #f4f4f8; }
+.leftPanel { width: 40%; min-width: 450px; padding: 20px 25px; box-sizing: border-box; display: flex; flex-direction: column; overflow-y: auto; border-right: 2px solid #ddd; background-color: #fff; gap: 15px; /* Reduced gap slightly */ }
+.rightPanel { width: 60%; height: 100%; position: relative; overflow: hidden; background-color: #fdfdff; }
+
+/* --- Left Panel Elements --- */
+.leftPanel h2 { margin-top: 0; color: #333; text-align: left; margin-bottom: 0; font-size: 1.6em; }
+.promptForm { display: flex; flex-direction: column; gap: 12px; }
+.promptForm label { font-weight: bold; color: #555; }
+.promptForm textarea { padding: 12px; border-radius: 5px; border: 1px solid #ccc; font-size: 1rem; min-height: 100px; resize: vertical; font-family: inherit; line-height: 1.5; }
+.promptForm textarea:focus { border-color: #007bff; box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25); outline: none; }
+
+/* Button Group for Generate/Execute */
+.buttonGroup { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; /* Allow wrapping if space is tight */ }
+/* Base action button style */
+.actionButton { padding: 10px 18px; border: none; border-radius: 5px; cursor: pointer; font-size: 1.0rem; transition: background-color 0.2s ease, transform 0.1s ease, color 0.2s ease, opacity 0.2s ease; display: inline-flex; align-items: center; gap: 8px; font-weight: 500; line-height: 1.5; }
+.actionButton:hover:not(:disabled) { transform: translateY(-1px); }
+.actionButton:disabled { cursor: not-allowed; opacity: 0.7; }
+
+.generateButton { background-color: #007bff; color: white; }
+.generateButton:hover:not(:disabled) { background-color: #0056b3; }
+.generateButton:disabled { background-color: #6c757d; color: #ccc; } /* Greyed out */
+
+.executeButton { background-color: #28a745; color: white; }
+.executeButton:hover:not(:disabled) { background-color: #218838; }
+.executeButton:disabled { background-color: #9fd8ac; color: #f0f0f0; }
+
+.loading, .error { padding: 12px 15px; border-radius: 5px; text-align: center; font-size: 0.95em; }
+.loading { background-color: #e9ecef; color: #495057; border: 1px solid #dee2e6; }
+.error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+/* --- Collapsible Details Block --- */
+.detailsBlock { border: 1px solid #ddd; border-radius: 5px; overflow: hidden; background-color: #fff; }
+.detailsBlock[open] { box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+.detailsBlock[open] .detailsSummary { border-bottom: 1px solid #ddd; }
+.detailsSummary { padding: 10px 15px; cursor: pointer; background-color: #f8f9fa; font-weight: 600; color: #495057; list-style: none; display: flex; align-items: center; gap: 8px; transition: background-color 0.2s ease; }
+.detailsSummary:hover { background-color: #e9ecef; }
+.detailsSummary::before { content: '▶'; font-size: 0.7em; transition: transform 0.2s ease-in-out; display: inline-block; }
+.detailsBlock[open] > .detailsSummary::before { transform: rotate(90deg); }
+.detailsSummary::-webkit-details-marker { display: none; }
+
+/* --- Execution Log Panel --- */
+.executionLogPanel { background-color: #fff; }
+.logList { padding: 10px 15px; margin: 0; height: 200px; overflow-y: auto; font-family: var(--font-mono), monospace; font-size: 0.85em; line-height: 1.6; color: #333; }
+.logEntry { margin: 0 0 5px 0; padding: 2px 0; display: flex; align-items: center; gap: 8px; border-bottom: 1px dashed #eee; }
+.logEntry:last-child { border-bottom: none; }
+.logTimestamp { color: #888; font-size: 0.9em; flex-shrink: 0; }
+.logIcon { flex-shrink: 0; font-size: 1.1em; }
+.logLevel_info .logIcon { color: #0d6efd; }
+.logLevel_success .logIcon { color: #198754; }
+.logLevel_error .logIcon { color: #dc3545; }
+.logLevel_warning .logIcon { color: #ffc107; }
+.logLevel_step .logIcon { color: #6c757d; }
+.logLevel_error { color: #b02a37; font-weight: 500; }
+.logLevel_success { color: #146c43; }
+.logPlaceholder { color: #888; font-style: italic; padding: 10px 0; }
+
+.justificationBox { padding: 15px; background-color: #fff; font-size: 0.95em; border: none; border-radius: 0; }
+.justificationBox p { margin-bottom: 0; line-height: 1.5; }
+
+/* JSON Viewer Container (Left Panel) */
+.jsonViewer {
+    border: none; /* Remove border, part of details block */
+    border-radius: 0;
+    background-color: #ffffff;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+}
+/* Target the actual viewer component */
+.jsonViewer > div { /* Assuming the JsonView component renders a div */
+    flex-grow: 1;
+    overflow: auto;
+    padding: 0; /* Remove padding here if theme adds it */
+    /* Background comes from theme */
+}
+
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.spinnerIcon { animation: spin 1.5s linear infinite; }
+
+/* --- Configure Tools Button --- */
+.configureButton { background-color: #6c757d; color: white; padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9rem; transition: background-color 0.2s ease; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; }
+.configureButton:hover:not(:disabled) { background-color: #5a6268; }
+.configureButton:disabled { background-color: #aaa; cursor: not-allowed; }
+
+/* --- Tool Schema Details --- */
+.schemaDetails { margin-top: 8px; font-size: 0.8em; }
+.schemaDetails summary { cursor: pointer; color: #007bff; margin-bottom: 5px; font-weight: 500; }
+.schemaDetails pre { background-color: #eee; padding: 8px; border-radius: 3px; max-height: 120px; overflow: auto; white-space: pre-wrap; word-break: break-all; font-size: 0.95em; color: #333; }
+
+/* --- Right Panel (React Flow) --- */
+.reactFlowCanvas { width: 100%; height: 100%; background-color: #fdfdff; }
+.react-flow__attribution { background: rgba(240, 240, 240, 0.8) !important; padding: 2px 5px !important; font-size: 10px !important; z-index: 5; }
+
+/* --- Generic Modal Styles --- */
+.modalBackdrop { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+.modalContent { background-color: #fff; padding: 25px 30px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); width: 90%; max-width: 600px; max-height: 80vh; display: flex; flex-direction: column; overflow: hidden; }
+.modalContent h3 { margin: 0 0 15px 0; padding-bottom: 10px; color: #333; border-bottom: 1px solid #eee; font-size: 1.3em; flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
+.modalContent p { margin-bottom: 20px; color: #555; font-size: 0.95em; line-height: 1.5; flex-shrink: 0; }
+
+/* --- Tool Configuration Modal Specific Styles --- */
+.toolList { overflow-y: auto; margin-bottom: 20px; flex-grow: 1; border: 1px solid #eee; padding: 5px; background-color: #f9f9f9; border-radius: 4px; }
+.toolItem { display: flex; align-items: flex-start; padding: 12px 10px; border-bottom: 1px solid #eee; cursor: pointer; transition: background-color 0.15s ease; }
+.toolItem:last-child { border-bottom: none; }
+.toolItem:hover { background-color: #f0f0f0; }
+.toolItem input[type="checkbox"] { margin-right: 15px; margin-top: 4px; flex-shrink: 0; cursor: pointer; width: 18px; height: 18px; accent-color: #007bff; }
+.toolItem label { display: flex; flex-direction: column; cursor: pointer; flex-grow: 1; gap: 4px; }
+.toolItem label strong { font-weight: 600; color: #333; }
+.toolDescription { font-size: 0.85em; color: #666; line-height: 1.4; }
+.modalCloseButton { background-color: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 1rem; transition: background-color 0.2s ease; align-self: flex-end; margin-top: 15px; flex-shrink: 0; }
+.modalCloseButton:hover { background-color: #0056b3; }
+
+/* --- Node Detail Modal Styles --- */
+.nodeDetailModalBackdrop { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.65); display: flex; justify-content: center; align-items: center; z-index: 1050; }
+.nodeDetailModalContent { background-color: #fff; padding: 0; border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); width: 90%; max-width: 750px; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; }
+.nodeDetailModalHeader { margin: 0; padding: 15px 25px; color: #333; background-color: #f8f9fa; border-bottom: 1px solid #dee2e6; font-size: 1.2em; flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
+.nodeDetailModalBody { padding: 15px 25px 20px 25px; overflow-y: auto; flex-grow: 1; background-color: #ffffff; }
+.nodeDetailCloseButton { background-color: #6c757d; color: white; padding: 10px 20px; border: none; border-radius: 0; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; cursor: pointer; font-size: 1rem; transition: background-color 0.2s ease; align-self: stretch; margin-top: auto; border-top: 1px solid #dee2e6; text-align: center; flex-shrink: 0; }
+.nodeDetailCloseButton:hover { background-color: #5a6268; }
+
+/* --- Styles for Formatted Details within Node Detail Modal --- */
+.formattedDetailsContainer { margin-bottom: 20px; }
+.detailSection { margin-bottom: 18px; }
+.detailSection:last-child { margin-bottom: 0; }
+.detailHeader { font-size: 1.05em; font-weight: 600; color: #495057; margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px solid #e9ecef; }
+.detailListItem { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.detailListItem:last-child { margin-bottom: 0; }
+.detailLabel { font-weight: 600; color: #333; vertical-align: top; white-space: nowrap; flex-shrink: 0; width: 180px; overflow: hidden; text-overflow: ellipsis; box-sizing: border-box; cursor: default; }
+.detailValue { color: #555; vertical-align: top; line-height: 1.5; flex-basis: 0; flex-grow: 1; min-width: 0; overflow-wrap: break-word; word-break: break-word; }
+.detailList { list-style: none; padding-left: 0; margin: 0; }
+.preFormattedValue { white-space: pre-wrap; word-break: break-all; background-color: #f8f9fa; padding: 5px 8px; border-radius: 3px; border: 1px solid #eee; font-family: var(--font-mono), monospace; font-size: 0.9em; margin: 0; max-width: 100%; overflow-x: auto; box-sizing: border-box; }
+.refDetail { color: #0f5132; font-style: italic; font-weight: 500; background-color: #d1e7dd; padding: 2px 6px; border-radius: 4px; border: 1px solid #a3cfbb; display: inline-block; }
+.detailComment { font-style: italic; color: #6c757d; background-color: #f8f9fa; padding: 10px 12px; border-radius: 4px; border: 1px solid #eee; line-height: 1.5; white-space: pre-wrap; word-break: break-word; margin: 0; }
+.detailSeparator { border: none; border-top: 2px solid #dee2e6; margin: 25px 0; }
+
+/* Container for Raw JSON in Modal using @uiw/react-json-view */
+.rawJsonContainer {
+    /* border: 1px solid #eee; */ /* Optional border */
+    border-radius: 4px;
+    padding: 0; /* Container has no padding */
+    background-color: #1e1e1e; /* Set dark background for theme */
+    margin-top: 10px;
+    overflow: hidden; /* Clip the viewer */
+    min-height: 100px;
+}
+/* Style the viewer component directly */
+.rawJsonContainer > div { /* Assuming the JsonView component renders a div */
+   font-size: 0.9em !important; /* Ensure font size consistency */
+   background: transparent !important; /* Let theme control */
+   padding: 10px 15px !important; /* Add padding *inside* the viewer */
+   box-sizing: border-box !important;
+}
+
+/* --- End Formatted Detail Styles --- */

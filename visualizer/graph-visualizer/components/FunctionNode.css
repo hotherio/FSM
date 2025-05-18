@@ -1,0 +1,116 @@
+/* src/components/FunctionNode.css */
+
+.function-node {
+  border: 1px solid #888;
+  background-color: #fefefe;
+  padding: 0;
+  border-radius: 6px;
+  box-shadow: 2px 3px 6px rgba(0,0,0,0.12);
+  width: 320px; /* Match layout width */
+  height: 240px; /* Match layout height */
+  font-family: sans-serif;
+  font-size: 13px;
+  color: #333;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden; /* Contain content */
+  display: flex; /* Use flex for vertical layout */
+  flex-direction: column;
+}
+
+/* --- Status Styling --- */
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+.function-node.running { border-color: #28a745; box-shadow: 0 0 8px 2px rgba(40, 167, 69, 0.6), 2px 3px 6px rgba(0,0,0,0.12); }
+.function-node.completed { border-color: #1e7e34; background-color: #e9f5ec; }
+.function-node.completed .node-header { background-color: #d1e7dd; border-bottom-color: #b8dbca; }
+.function-node.completed .react-flow__handle { background: #1e7e34; }
+.function-node.error { border-color: #dc3545; background-color: #f8d7da; }
+.function-node.error .node-header { background-color: #f5c6cb; border-bottom-color: #f1b0b7; }
+.function-node.error .react-flow__handle { background: #dc3545; }
+
+/* --- Node Header --- */
+.function-node .node-header {
+  background-color: #e9ecef;
+  padding: 8px 12px;
+  border-bottom: 1px solid #ccc;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  min-height: 40px;
+  box-sizing: border-box;
+  flex-shrink: 0; /* Prevent header shrinking */
+}
+
+.node-title-group { display: flex; align-items: baseline; gap: 6px; overflow: hidden; flex-grow: 1; }
+.function-node .node-header .node-id { font-size: 0.85em; color: #6c757d; display: inline-block; flex-shrink: 0; }
+.function-node .node-header strong { font-size: 1.1em; color: #0056b3; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline; max-width: 180px; }
+
+/* --- Status Indicator in Header --- */
+.node-status-indicator { font-size: 1.2em; display: flex; align-items: center; justify-content: center; margin-left: 10px; flex-shrink: 0; }
+.status-icon { display: block; }
+.running-icon { color: #28a745; animation: spin 1.5s linear infinite; }
+.completed-icon { color: #1e7e34; }
+.error-icon { color: #dc3545; }
+
+/* --- Node Body & Args --- */
+.function-node .node-body {
+  padding: 10px 12px;
+  overflow-y: auto; /* Allow body scrolling */
+  flex-grow: 1; /* Allow body to take remaining space */
+  background-color: inherit;
+  font-size: 0.95em;
+}
+
+.node-args-list { list-style: none; padding: 0; margin: 0 0 8px 0; }
+.node-args-list li {
+  margin-bottom: 5px;
+  line-height: 1.4; /* Adjust line height */
+  display: flex;
+  gap: 6px;
+  align-items: flex-start; /* Align items top */
+}
+.node-args-list li strong {
+   color: #444;
+   font-weight: 600;
+   white-space: nowrap;
+   flex-shrink: 0;
+   width: 110px; /* Adjust key width if needed */
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+
+/* Style different value types */
+.node-arg-ref { color: #0f5132; font-style: italic; font-weight: 500; background-color: #d1e7dd; padding: 1px 4px; border-radius: 3px; display: inline-block; }
+.node-arg-complex { color: #6c757d; font-style: italic; }
+.node-arg-primitive {
+    color: #555;
+    white-space: normal; /* Allow wrapping */
+    word-break: break-all; /* Break long words */
+    display: block; /* Ensure wrapping works */
+    min-width: 0; /* Help with flex wrapping */
+}
+.node-no-args { color: #888; font-style: italic; }
+
+.node-comment {
+  margin-top: 10px;
+  padding-top: 8px;
+  font-size: 0.9em;
+  font-style: italic;
+  color: #6c757d;
+  border-top: 1px dashed #ddd;
+  line-height: 1.4;
+  white-space: pre-wrap; /* Allow comment wrapping */
+  word-break: break-word;
+}
+.node-comment em { font-weight: 600; margin-right: 3px; font-style: normal; }
+
+
+/* --- Handles --- */
+.react-flow__handle { background: #555; width: 9px; height: 9px; border: 1px solid #fff; border-radius: 50%; z-index: 10; transition: background-color 0.3s ease; }
+.react-flow__handle:hover { background: #007bff; }
+.react-flow__handle-top { top: -5px; }
+.react-flow__handle-bottom { bottom: -5px; }

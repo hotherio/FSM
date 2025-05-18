@@ -1,0 +1,13 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=0.51.0",
+    "fastapi>=0.115.12",
+    "instructor>=1.8.2",
+    "pydantic>=2.11.4",
+    "uvicorn>=0.34.2",
+]
